@@ -6,3 +6,8 @@
 *.properties
 build/built-jar.properties
 *.class
+/build/classes/View
+/build/classes/Controller
+/build/classes/View
+/build/classes/View
+*.jar

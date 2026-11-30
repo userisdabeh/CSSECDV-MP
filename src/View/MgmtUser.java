@@ -235,8 +235,13 @@ public class MgmtUser extends javax.swing.JPanel {
                         JOptionPane.showMessageDialog(this, "You cannot change your own role.");
                         return;
                     }
-                    // Pending Dave's SQLite.updateUserRole(targetUser, newRole)
-                    JOptionPane.showMessageDialog(this, "Role update requires SQLite.updateUserRole from DB layer.");
+                    
+                    if (sqlite.updateUserRole(targetUser, newRole)) {
+                        frame().main.log("ROLE CHANGE", actor.getUsername(), "Changed " + targetUser + " to role " + newRole);
+                        init();
+                    } else {
+                        ErrorHandler.show(this);
+                    }
                 }
             }
         } catch (Exception ex) {
@@ -303,8 +308,14 @@ public class MgmtUser extends javax.swing.JPanel {
                 int result = JOptionPane.showConfirmDialog(this, "Are you sure you want to " + state + " " + targetUser + "?", "LOCK/UNLOCK USER", JOptionPane.YES_NO_OPTION);
 
                 if (result == JOptionPane.YES_OPTION) {
-                    // Pending Dave's SQLite.unlockUser(...)
-                    JOptionPane.showMessageDialog(this, "Lock/unlock requires SQLite.unlockUser from DB layer.");
+                    boolean ok = "unlock".equals(state) ? sqlite.unlockUser(targetUser) : sqlite.lockUser(targetUser);
+                    
+                    if (ok) {
+                        frame().main.log("lock".equals(state) ? "USER LOCKED" : "USER UNLOCKED", actor.getUsername(), state + "ed " + targetUser);
+                        init();
+                    } else {
+                        ErrorHandler.show(this);
+                    }
                 }
             }
         } catch (Exception ex) {

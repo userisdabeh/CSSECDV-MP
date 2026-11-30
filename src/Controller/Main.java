@@ -32,10 +32,10 @@ public class Main {
         sqlite.createNewDatabase();
         
         // Drop users table if needed
-        sqlite.dropHistoryTable();
-        sqlite.dropLogsTable();
-        sqlite.dropProductTable();
-        sqlite.dropUserTable();
+//        sqlite.dropHistoryTable();
+//        sqlite.dropLogsTable();
+//        sqlite.dropProductTable();
+//        sqlite.dropUserTable();
         
         // Create users table if not exist
         sqlite.createHistoryTable();
@@ -48,22 +48,17 @@ public class Main {
         sqlite.addHistory("manager", "Firewall", 1, "2019-04-03 14:30:01.000");
         sqlite.addHistory("staff", "Scanner", 1, "2019-04-03 14:30:02.000");
         
-        // Add sample logs
-        sqlite.addLogs("NOTICE", "admin", "User creation successful", new Timestamp(new Date().getTime()).toString());
-        sqlite.addLogs("NOTICE", "manager", "User creation successful", new Timestamp(new Date().getTime()).toString());
-        sqlite.addLogs("NOTICE", "admin", "User creation successful", new Timestamp(new Date().getTime()).toString());
-        
         // Add sample product
         sqlite.addProduct("Antivirus", 5, 500.0);
         sqlite.addProduct("Firewall", 3, 1000.0);
         sqlite.addProduct("Scanner", 10, 100.0);
 
         // Add sample users
-        sqlite.addUser("admin", PasswordUtil.hash("qwerty1234".toCharArray()) , 5);
-        sqlite.addUser("manager", PasswordUtil.hash("qwerty1234".toCharArray()), 4);
-        sqlite.addUser("staff", PasswordUtil.hash("qwerty1234".toCharArray()), 3);
+        sqlite.addUser("admin", PasswordUtil.hash("Admin@1234".toCharArray()) , 5);
+        sqlite.addUser("manager", PasswordUtil.hash("Manager@1234".toCharArray()), 4);
+        sqlite.addUser("staff", PasswordUtil.hash("Staff@1234".toCharArray()), 3);
         sqlite.addUser("client1", PasswordUtil.hash("qwerty1234".toCharArray()));
-        sqlite.addUser("client2", PasswordUtil.hash("qwerty1234".toCharArray()));
+        sqlite.addUser("client2", PasswordUtil.hash("password1234".toCharArray()));
         
         
         // Get users

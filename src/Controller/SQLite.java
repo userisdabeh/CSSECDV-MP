@@ -329,6 +329,10 @@ public class SQLite {
     }
     
     public void addUser(String username, String password, int role) {
+        if (!Validator.isValidRole(role)) {
+            return;
+        }
+        
         String sql = "INSERT INTO users(username,password,role) VALUES(?,?,?)";
         
         try (Connection conn = DriverManager.getConnection(driverURL);
@@ -509,6 +513,56 @@ public class SQLite {
             p2.setString(1, username);
             return p2.executeUpdate() > 0;
         } catch (Exception ex) {
+            return false;
+        }
+    }
+    
+    public boolean updateUserRole(String username, int role) {
+        if (!Validator.isValidRole(role)) {
+            return false;
+        }
+        
+        String sql = "UPDATE users SET role = ? WHERE username = ?";
+        
+        try (Connection conn = DriverManager.getConnection(driverURL); PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, role);
+            pstmt.setString(2, username);
+            return pstmt.executeUpdate() > 0;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+    
+    public boolean unlockUser(String username) {
+        String sql = "UPDATE users SET role = CASE WHEN role = 1 THEN 2 ELSE role END, " + "locked = 0, failed_attempts = 0 WHERE username = ?";
+        
+        try (Connection conn = DriverManager.getConnection(driverURL); PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, username);
+            return pstmt.executeUpdate() > 0;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+    
+    public boolean lockUser(String username) {
+        String sql = "UPDATE users SET role = 1 WHERE username = ?";
+        
+        try (Connection conn = DriverManager.getConnection(driverURL); PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, username);
+            return pstmt.executeUpdate() > 0;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+    
+    public boolean updatePassword(String username, String hashedNewPassword) {
+        String sql = "UPDATE users SET password = ? WHERE username = ?";
+        
+        try (Connection conn = DriverManager.getConnection(driverURL); PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, hashedNewPassword);
+            pstmt.setString(2, username);
+            return pstmt.executeUpdate() > 0;
+        } catch (Exception e) {
             return false;
         }
     }
