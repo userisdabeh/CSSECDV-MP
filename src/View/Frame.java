@@ -30,6 +30,7 @@ public class Frame extends javax.swing.JFrame {
         staffBtn = new javax.swing.JButton();
         clientBtn = new javax.swing.JButton();
         logoutBtn = new javax.swing.JButton();
+        changePassBtn = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBackground(new java.awt.Color(153, 153, 153));
@@ -42,11 +43,11 @@ public class Frame extends javax.swing.JFrame {
         Content.setLayout(ContentLayout);
         ContentLayout.setHorizontalGroup(
             ContentLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 544, Short.MAX_VALUE)
+            .addGap(0, 736, Short.MAX_VALUE)
         );
         ContentLayout.setVerticalGroup(
             ContentLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 0, Short.MAX_VALUE)
+            .addGap(0, 500, Short.MAX_VALUE)
         );
 
         Navigation.setBackground(new java.awt.Color(204, 204, 204));
@@ -106,6 +107,14 @@ public class Frame extends javax.swing.JFrame {
             }
         });
 
+        changePassBtn.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
+        changePassBtn.setText("Change Password");
+        changePassBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                changePassBtnActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout NavigationLayout = new javax.swing.GroupLayout(Navigation);
         Navigation.setLayout(NavigationLayout);
         NavigationLayout.setHorizontalGroup(
@@ -118,7 +127,8 @@ public class Frame extends javax.swing.JFrame {
                     .addComponent(managerBtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(staffBtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(clientBtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(logoutBtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(logoutBtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(changePassBtn, javax.swing.GroupLayout.DEFAULT_SIZE, 226, Short.MAX_VALUE))
                 .addContainerGap())
         );
         NavigationLayout.setVerticalGroup(
@@ -134,7 +144,9 @@ public class Frame extends javax.swing.JFrame {
                 .addComponent(staffBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(clientBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 139, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 107, Short.MAX_VALUE)
+                .addComponent(changePassBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(logoutBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
@@ -210,6 +222,54 @@ public class Frame extends javax.swing.JFrame {
             ErrorHandler.show(this);
         }
     }//GEN-LAST:event_logoutBtnActionPerformed
+
+    private void changePassBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_changePassBtnActionPerformed
+        char[] current = null, next = null, confirm = null;
+        
+        try {
+            if (currentUser == null) {
+                resetToLogin();
+                return;
+            }
+            
+            javax.swing.JPasswordField currentFld = new javax.swing.JPasswordField(20);
+            javax.swing.JPasswordField newFld = new javax.swing.JPasswordField(20);
+            javax.swing.JPasswordField confirmFld = new javax.swing.JPasswordField(20);
+            
+            Object[] form = {
+                "Current password:", currentFld,
+                "New password:", newFld,
+                "Confirm new password:", confirmFld
+            };
+            
+            int choice = JOptionPane.showConfirmDialog(this, form, "Change Password", JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
+            
+            if (choice != JOptionPane.OK_OPTION) {
+                return;
+            }
+
+            current = currentFld.getPassword();
+            next = newFld.getPassword();
+            confirm = confirmFld.getPassword();
+            
+            boolean ok = main.auth.changePassword(currentUser.getUsername(), current, next, confirm);
+
+            if (ok) {
+                JOptionPane.showMessageDialog(this, "Password changed.");
+            } else {
+                JOptionPane.showMessageDialog(this,
+                    "Password change failed. Check your current password, and use 8-64 characters "
+                    + "with upper, lower, digit and symbol.",
+                    "Change Password", JOptionPane.ERROR_MESSAGE);
+            }
+        } catch (Exception ex) {
+            ErrorHandler.show(this);
+        } finally {
+            if (current != null) java.util.Arrays.fill(current, (char) 0);
+            if (next != null) java.util.Arrays.fill(next, (char) 0);
+            if (confirm != null) java.util.Arrays.fill(confirm, (char) 0);
+        }
+    }//GEN-LAST:event_changePassBtnActionPerformed
 
     public Main main;
     public User currentUser;
@@ -351,6 +411,7 @@ public class Frame extends javax.swing.JFrame {
     private javax.swing.JPanel HomePnl;
     private javax.swing.JPanel Navigation;
     private javax.swing.JButton adminBtn;
+    private javax.swing.JButton changePassBtn;
     private javax.swing.JButton clientBtn;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JButton logoutBtn;

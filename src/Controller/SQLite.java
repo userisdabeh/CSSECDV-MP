@@ -28,11 +28,8 @@ public class SQLite {
         try (Connection conn = DriverManager.getConnection(driverURL)) {
             if (conn != null) {
                 DatabaseMetaData meta = conn.getMetaData();
-                System.out.println("Database database.db created.");
             }
-        } catch (Exception ex) {
-            System.out.print(ex);
-        }
+        } catch (Exception ex) { }
     }
     
     public void createHistoryTable() {
@@ -47,10 +44,7 @@ public class SQLite {
         try (Connection conn = DriverManager.getConnection(driverURL);
             Statement stmt = conn.createStatement()) {
             stmt.execute(sql);
-            System.out.println("Table history in database.db created.");
-        } catch (Exception ex) {
-            System.out.print(ex);
-        }
+        } catch (Exception ex) { }
     }
     
     public void createLogsTable() {
@@ -65,10 +59,7 @@ public class SQLite {
         try (Connection conn = DriverManager.getConnection(driverURL);
             Statement stmt = conn.createStatement()) {
             stmt.execute(sql);
-            System.out.println("Table logs in database.db created.");
-        } catch (Exception ex) {
-            System.out.print(ex);
-        }
+        } catch (Exception ex) { }
     }
      
     public void createProductTable() {
@@ -82,10 +73,7 @@ public class SQLite {
         try (Connection conn = DriverManager.getConnection(driverURL);
             Statement stmt = conn.createStatement()) {
             stmt.execute(sql);
-            System.out.println("Table product in database.db created.");
-        } catch (Exception ex) {
-            System.out.print(ex);
-        }
+        } catch (Exception ex) { }
     }
      
     public void createUserTable() {
@@ -103,10 +91,7 @@ public class SQLite {
         try (Connection conn = DriverManager.getConnection(driverURL);
             Statement stmt = conn.createStatement()) {
             stmt.execute(sql);
-            System.out.println("Table users in database.db created.");
-        } catch (Exception ex) {
-            System.out.print(ex);
-        }
+        } catch (Exception ex) { }
     }
     
     public void dropHistoryTable() {
@@ -115,10 +100,7 @@ public class SQLite {
         try (Connection conn = DriverManager.getConnection(driverURL);
             Statement stmt = conn.createStatement()) {
             stmt.execute(sql);
-            System.out.println("Table history in database.db dropped.");
-        } catch (Exception ex) {
-            System.out.print(ex);
-        }
+        } catch (Exception ex) { }
     }
     
     public void dropLogsTable() {
@@ -127,10 +109,7 @@ public class SQLite {
         try (Connection conn = DriverManager.getConnection(driverURL);
             Statement stmt = conn.createStatement()) {
             stmt.execute(sql);
-            System.out.println("Table logs in database.db dropped.");
-        } catch (Exception ex) {
-            System.out.print(ex);
-        }
+        } catch (Exception ex) { }
     }
     
     public void dropProductTable() {
@@ -139,10 +118,7 @@ public class SQLite {
         try (Connection conn = DriverManager.getConnection(driverURL);
             Statement stmt = conn.createStatement()) {
             stmt.execute(sql);
-            System.out.println("Table product in database.db dropped.");
-        } catch (Exception ex) {
-            System.out.print(ex);
-        }
+        } catch (Exception ex) { }
     }
     
     public void dropUserTable() {
@@ -151,10 +127,7 @@ public class SQLite {
         try (Connection conn = DriverManager.getConnection(driverURL);
             Statement stmt = conn.createStatement()) {
             stmt.execute(sql);
-            System.out.println("Table users in database.db dropped.");
-        } catch (Exception ex) {
-            System.out.print(ex);
-        }
+        } catch (Exception ex) { }
     }
     
     public void addHistory(String username, String name, int stock, String timestamp) {
@@ -168,9 +141,7 @@ public class SQLite {
             pstmt.setString(4, timestamp);
             pstmt.executeUpdate();
                 
-        } catch (Exception ex) {
-            System.out.print(ex);
-        }
+        } catch (Exception ex) { }
     }
     
     public void addLogs(String event, String username, String desc, String timestamp) {
@@ -183,17 +154,13 @@ public class SQLite {
             pstmt.setString(3, desc);
             pstmt.setString(4, timestamp);
             pstmt.executeUpdate();
-        } catch (Exception ex) {
-            System.out.print(ex);
-        }
+        } catch (Exception ex) { }
     }
     
     public void addProduct(String name, int stock, double price) {
         try {
             insertProduct(name, stock, price);
-        } catch (Exception ex) {
-            System.out.print(ex);
-        }
+        } catch (Exception ex) { }
     }
 
     public void insertProduct(String name, int stock, double price) throws SQLException {
@@ -341,9 +308,7 @@ public class SQLite {
             pstmt.setString(2, password);
             pstmt.setInt(3, role);
             pstmt.executeUpdate();
-        } catch (SQLException ex) {
-            System.out.print(ex);
-        }
+        } catch (SQLException ex) { }
     }
     
     public ArrayList<History> getHistory(){
@@ -351,8 +316,8 @@ public class SQLite {
         ArrayList<History> histories = new ArrayList<History>();
         
         try (Connection conn = DriverManager.getConnection(driverURL);
-            Statement stmt = conn.createStatement();
-            ResultSet rs = stmt.executeQuery(sql)){
+            PreparedStatement pstmt = conn.prepareStatement(sql);
+            ResultSet rs = pstmt.executeQuery()){
             
             while (rs.next()) {
                 histories.add(new History(rs.getInt("id"),
@@ -362,7 +327,7 @@ public class SQLite {
                                    rs.getString("timestamp")));
             }
         } catch (Exception ex) {
-            System.out.print(ex);
+            
         }
         return histories;
     }
@@ -372,8 +337,8 @@ public class SQLite {
         ArrayList<Logs> logs = new ArrayList<Logs>();
         
         try (Connection conn = DriverManager.getConnection(driverURL);
-            Statement stmt = conn.createStatement();
-            ResultSet rs = stmt.executeQuery(sql)){
+            PreparedStatement pstmt = conn.prepareStatement(sql);
+            ResultSet rs = pstmt.executeQuery()){
             
             while (rs.next()) {
                 logs.add(new Logs(rs.getInt("id"),
@@ -382,9 +347,7 @@ public class SQLite {
                                    rs.getString("desc"),
                                    rs.getString("timestamp")));
             }
-        } catch (Exception ex) {
-            ex.printStackTrace();
-        }
+        } catch (Exception ex) { }
         return logs;
     }
     
@@ -393,8 +356,8 @@ public class SQLite {
         ArrayList<Product> products = new ArrayList<Product>();
         
         try (Connection conn = DriverManager.getConnection(driverURL);
-            Statement stmt = conn.createStatement();
-            ResultSet rs = stmt.executeQuery(sql)){
+            PreparedStatement pstmt = conn.prepareStatement(sql);
+            ResultSet rs = pstmt.executeQuery()){
             
             while (rs.next()) {
                 products.add(new Product(rs.getInt("id"),
@@ -402,9 +365,7 @@ public class SQLite {
                                    rs.getInt("stock"),
                                    rs.getFloat("price")));
             }
-        } catch (Exception ex) {
-            System.out.print(ex);
-        }
+        } catch (Exception ex) { }
         return products;
     }
     
@@ -413,8 +374,8 @@ public class SQLite {
         ArrayList<User> users = new ArrayList<User>();
         
         try (Connection conn = DriverManager.getConnection(driverURL);
-            Statement stmt = conn.createStatement();
-            ResultSet rs = stmt.executeQuery(sql)){
+            PreparedStatement pstmt = conn.prepareStatement(sql);
+            ResultSet rs = pstmt.executeQuery()){
             
             while (rs.next()) {
                 users.add(new User(rs.getInt("id"),
@@ -434,9 +395,7 @@ public class SQLite {
             PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, username);
             pstmt.executeUpdate();
-        } catch (Exception ex) {
-            System.out.print(ex);
-        }
+        } catch (Exception ex) { }
     }
     
     public Product getProduct(String name){
@@ -450,9 +409,7 @@ public class SQLite {
                     return new Product(rs.getString("name"), rs.getInt("stock"), rs.getFloat("price"));
                 }
             }
-        } catch (Exception ex) {
-            System.out.print(ex);
-        }
+        } catch (Exception ex) { }
         return product;
     }
     
