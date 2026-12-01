@@ -373,11 +373,21 @@ public class Frame extends javax.swing.JFrame {
     }
     
     public void loginNav(){
-        frameView.show(Container, "loginPnl");
+        if (currentUser == null) {
+            frameView.show(Container, "loginPnl");
+            return;
+        }
+        main.log("ACCESS_DENIED", currentUser.getUsername(), "Authenticated user attempted to open login screen");
+        JOptionPane.showMessageDialog(this, "Access denied.");
     }
     
     public void registerNav(){
-        frameView.show(Container, "registerPnl");
+        if (currentUser == null) {
+            frameView.show(Container, "registerPnl");
+            return;
+        }
+        main.log("ACCESS_DENIED", currentUser.getUsername(), "Authenticated user attempted to open registration");
+        JOptionPane.showMessageDialog(this, "Access denied.");
     }
     
     public boolean loginAction(String username, char[] password) {

@@ -76,11 +76,15 @@ public class AdminHome extends javax.swing.JPanel {
     
     public void showPnl(String panelName){
         if (activeUser("admin") == null) {
-            contentView.show(Content, "home");
+            denyAccess("admin subpanel " + panelName);
+            return;
+        }
+        if (!"home".equals(panelName) && !"mgmtUser".equals(panelName) && !"mgmtLogs".equals(panelName)) {
+            denyAccess("admin subpanel " + panelName);
             return;
         }
         if ("mgmtLogs".equals(panelName) && activeUser("logs") == null) {
-            contentView.show(Content, "home");
+            denyAccess("logs");
             return;
         }
         contentView.show(Content, panelName);

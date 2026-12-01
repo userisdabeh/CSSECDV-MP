@@ -27,10 +27,8 @@ public class MgmtLogs extends javax.swing.JPanel {
         this.sqlite = sqlite;
         tableModel = (DefaultTableModel)table.getModel();
         table.getTableHeader().setFont(new java.awt.Font("SansSerif", java.awt.Font.BOLD, 14));
-        
-//        UNCOMMENT TO DISABLE BUTTONS
-//        clearBtn.setVisible(false);
-//        debugBtn.setVisible(false);
+        // Log clearing is not implemented; do not expose an inert control.
+        clearBtn.setVisible(false);
     }
 
     public void init(){
@@ -147,10 +145,19 @@ public class MgmtLogs extends javax.swing.JPanel {
     }// </editor-fold>//GEN-END:initComponents
 
     private void clearBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_clearBtnActionPerformed
-        
+        // Deliberately unavailable until log retention and audit requirements are defined.
     }//GEN-LAST:event_clearBtnActionPerformed
 
     private void debugBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_debugBtnActionPerformed
+        Frame frame = (Frame) SwingUtilities.getAncestorOfClass(Frame.class, this);
+        if (frame == null || !AccessControl.canAccess(frame.currentUser, "logs")) {
+            if (frame != null && frame.main != null) {
+                String username = frame.currentUser == null ? "unknown" : frame.currentUser.getUsername();
+                frame.main.log("ACCESS_DENIED", username, "Unauthorized debug mode toggle");
+            }
+            ErrorHandler.show(this);
+            return;
+        }
         if(sqlite.DEBUG_MODE == 1)
             sqlite.DEBUG_MODE = 0;
         else
